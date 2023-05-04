@@ -11,6 +11,7 @@ Untuk menggunakan SQL maka kita perlu melakukan instalasi terhadap MariaDB dan S
 
 # DDL dan DML
 Pembelajaran selanjutnya adalah kita akan belajar mengenai DDL dan DML untuk melakukan pengolahan database melalui query query SQL.
+
 ![](https://assets.digitalocean.com/articles/how-to-use-sql-header/SQL-header-image.jpg)
 ## DDL
 DDL atau `Data Definition Languange` seperti kepanjangannya yaitu `Definition` artinya DDL merupakan perintah atau query di dalam SQL untuk melakukan pendefinisian dari database itu sendiri seperti struktur dan schemanya (hubungan antara tabel, kolom, konstrain, dan indeks dalam basis data). DDL juga digunakan untuk memanipulasi struktur dari databasenya seperti menambahkan kolom atau mengganti nama kolom. Adapun query dari DDL yang dapat digunakan antara lain:

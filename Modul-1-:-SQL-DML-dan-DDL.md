@@ -59,6 +59,36 @@ TRUNCATE TABLE nama_tabel;
 ```
 Truncate berbeda dengan drop, jika drop menghapus tabel itu sendiri maka truncate digunakan untuk mengosongkan seluruh data di dalam tabel.
 
+# Constraint
+Dalam mendeklarasikan database terdapat constraint atau aturan - aturan yang dapat ditetapkan kepada kolom data di dalam database. Constraint sendiri diterapkan untuk menjaga integritas dan kekonsistenan data di dalam database sehingga dapat menghindari terjadinya anomali data. Adapun demikian terdapat banyak macam dari constraint yang antara lain:
+1. Primary Key Constraint
+2. Unique Constraint 
+3. Foreign Key Constraint
+4. Not Null Constraint
+5. Check Constraint
+6. Default Constraint
+
+## Primary Key
+Pertama mari kita bahas mengenai primary key. Seperti diketahui bahwa primary key merupakan nilai yang digunakan sebagai identitas utama dari suatu baris data yang membedakannya dengan data lain agar menghindari duplikasi data. Untuk mendeklarasikan primary key di dalam DDL dapat dilakukan dengan cara berikut:
+```SQL
+create table mahasiswa(
+ID INT(10),
+PRIMARY KEY (ID)
+);
+```
+Pada contoh di atas kita mendeklarasikan ID sebagai primary key dari table mahasiswa, seperti kita ketahui primary key tidak terbatas pada satu kolom saja tetapi dapat terdiri dari beberapa kolom sekaligus. Oleh karena itu, dapat kita deklarasikan pula pada SQL untuk melakukan hal tersebut seperti di bawah ini:
+```SQL
+create table mahasiswa(
+ID INT(10),
+NamaLengkap char(20),
+PRIMARY KEY (ID,NamaLengkap)
+);
+```
+Pada contoh di atas kita mendeklarasikan kolom ID dan NamaLengkap menjadi primary key pada tabel mahasiswa.
+
+## Foreign Key
+Foreign key adalah kolom yang berperan sebagai penghubung antara 2 tabel atau lebih atau disebut dengan relasi. Dengan foreign key ini membuat kita memungkinkan untuk melakukan operasi join yang akan dibahas pada materi selanjutnya. Sebelum membuat foreign key maka perlu 2 hal yang perlu disiapkan yaitu kolom yang akan dijadikan referensi foreign key pada kolom rujukan dan kolom yang akan menyimpan data dari foreign key pada tabel yang merujuk. 
+
 ## DML
 DML atau `Data Manipulation Language` merupakan sekumpulan query SQL yang digunakan untuk melakukan manipulasi data  di dalam tabel. Adapun perintah atau operasi utama dari SQL biasanya disebut dengan CRUD atau Create, Read, Update, Delete. Mari coba kita lihat penggunaan Query SQL untuk melakukan operasi CRUD tersebut:
 1. SELECT: digunakan untuk mengambil data dari tabel.

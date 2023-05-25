@@ -6,7 +6,7 @@ DML atau `Data Manipulation Language` merupakan sekumpulan query SQL yang diguna
 4. DELETE: digunakan untuk menghapus data dari tabel.
 Berikut contoh penggunaanya:
 
-## Select
+## SELECT
 Select adalah DML yang digunakan untuk melakukan pengambilan keseluruhan atau beberapa data dari suatu tabel yang kita pilih. Untuk menggunakan select maka dapat dilakukan query sebagai berikut:
 ```SQL
 SELECT * FROM customers;
@@ -18,11 +18,19 @@ SELECT * FROM tabel_mahasiswa
 SELECT NIM, NamaLengkap, Kelas FROM tabel_mahasiswa
 ```
 Pada contoh di atas query pertama akan mengoutputkan seluruh kolom dari tabel mahasiswa tetapi pada contoh kedua query hanya akan mengambil kolom NIM, NamaLengkap, dan Kelas pada tabel mahasiswa.
-**INSERT**
+
+## INSERT
+Insert adalah query yang digunakan untuk menambahkan suatu data atau value ke dalam suatu tabel yang dipilih seperti contoh di bawah ini:
 ```SQL
 INSERT INTO customers (column_name1, column_name2, column_name3) VALUES ('value1', 'value2', 'value3');
 INSERT INTO customers (customer_name, customer_email, customer_phone) VALUES ('John Doe', 'john.doe@example.com', '1234567890');
 ```
+Selain itu kita dapat melakukan insert tanpa menuliskan nama kolomnya atau langsung ke value seperti contoh di bawah ini:
+```SQL
+INSERT INTO data_mahasiswa VALUES ("", 1203321234,"Siti Nur Hijah","0866454343","Surabaya","Belajar","Informatika","FTIB","Perempuan")
+```
+Namun, pada contoh di atas kita perlu mengingat posisi dari kolom dan jumlah dari kolom yang akan diinsertkan kareana posisi data pada value akan menyesuaikan dengan posisi kolom dan jumlah value yang diisi juga akan menyesuaikan dengan column.
+
 Dalam kode di atas kita menggunakan query insert untuk menambahkan data ke dalam tabel. Penggunaannya kita dapat langsung memberikan nilai yang ingin diinsertkan tanpa menuliskan nama nama kolomnya tetapi pastikan jumlah data yang diinsertkan sesuai dengan jumlah kolom. Namun, kita juga dapat menentukkan kolom mana saja yang ingin diinputkan dengan menuliskan kolom kolom apa saja yang ingin diberikan nilai.
 **UPDATE**
 ```SQL

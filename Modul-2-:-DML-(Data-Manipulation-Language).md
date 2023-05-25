@@ -1,0 +1,38 @@
+# Data Manipulation Language
+DML atau `Data Manipulation Language` merupakan sekumpulan query SQL yang digunakan untuk melakukan manipulasi data  di dalam tabel. Adapun perintah atau operasi utama dari SQL biasanya disebut dengan CRUD atau Create, Read, Update, Delete. Adapun query SQL yang paling umum digunakan untuk melakukan 4 operasi tersebut antara lain:
+1. SELECT: digunakan untuk mengambil data dari tabel.
+2. INSERT: digunakan untuk menambahkan data ke dalam tabel.
+3. UPDATE: digunakan untuk mengubah data yang sudah ada dalam tabel.
+4. DELETE: digunakan untuk menghapus data dari tabel.
+Berikut contoh penggunaanya:
+
+## Select
+Select adalah DML yang digunakan untuk melakukan pengambilan keseluruhan atau beberapa data dari suatu tabel yang kita pilih. Untuk menggunakan select maka dapat dilakukan query sebagai berikut:
+```SQL
+SELECT * FROM customers;
+SELECT nama_kolom_satu,nama_kolom_dua,nama_kolom_n from nama_tabel;
+```
+Dalam kode di atas penggunaan tanda `*` (asterik/bintang) digunakan untuk menampilkan seluruh kolom yang terdapat di dalam tabel yang dirujuk tetapi selain itu kita juga dapat menentukkan kolom apa saja yang ingin kita tampilkan dengan menuliskan nama nama kolom yang ingin kita tampilkan sebelum from nama_tabel. Contoh penggunaan Select:
+```SQL
+SELECT * FROM tabel_mahasiswa
+SELECT NIM, NamaLengkap, Kelas FROM tabel_mahasiswa
+```
+Pada contoh di atas query pertama akan mengoutputkan seluruh kolom dari tabel mahasiswa tetapi pada contoh kedua query hanya akan mengambil kolom NIM, NamaLengkap, dan Kelas pada tabel mahasiswa.
+**INSERT**
+```SQL
+INSERT INTO customers (column_name1, column_name2, column_name3) VALUES ('value1', 'value2', 'value3');
+INSERT INTO customers (customer_name, customer_email, customer_phone) VALUES ('John Doe', 'john.doe@example.com', '1234567890');
+```
+Dalam kode di atas kita menggunakan query insert untuk menambahkan data ke dalam tabel. Penggunaannya kita dapat langsung memberikan nilai yang ingin diinsertkan tanpa menuliskan nama nama kolomnya tetapi pastikan jumlah data yang diinsertkan sesuai dengan jumlah kolom. Namun, kita juga dapat menentukkan kolom mana saja yang ingin diinputkan dengan menuliskan kolom kolom apa saja yang ingin diberikan nilai.
+**UPDATE**
+```SQL
+UPDATE nama_tabel SET nama_kolom = 'value' WHERE nama_kolom = value;
+UPDATE customers SET customer_name = 'Jane Doe' WHERE customer_id = 1;
+```
+Pada kode di atas kita melakukan perubahaan value terhadap kolom customer_name dengan data yang memiliki customer_id = 1. Dapat dilihat terdapat keyword set dan where yang mana untuk set dia digunakan untuk menyatakan nilai yang akan menggantikan nilai lama kemudian where digunakan untuk menyatakan suatu kondisi yang dimiliki oleh data yang ingin kita rujuk dan ganti.
+**DELETE**
+```SQL
+DELETE FROM nama_tabel where nama_kolom = value;
+DELETE FROM customers WHERE customer_id = 1;
+```
+Jika truncate menghapus seluruh data maka kita dapat menghapus data tertentu di dalam sebuah tabel dengan menggunakan delete dan where. Perlu sangat diperhatikan penggunaan where disini termasuk pada penggunaan UPDATE. Hal tersebut dikarenakan jika kita tidak menggunakan keyword where maka seluruh data di dalam kolom tersebut akan terhapus atau terganti tanpa terkecuali.
